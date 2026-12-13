@@ -235,7 +235,7 @@ footer{padding-block:32px 48px; border-top:1px solid var(--rule); font-family:va
 <main class="wrap" id="top">
   <header class="hero">
     <h1>Ayush Brijesh <span class="last">Patel</span></h1>
-    <p class="role">Generalized RL Researcher</p>
+    <p class="role">Reinforcement Learning Researcher</p>
     <p class="thesis">I develop intelligent systems that can learn, adapt, and contribute to meaningful real-world applications.</p>
     <div class="links">
       <a class="btn primary" href="#publications">Publications</a>
@@ -248,17 +248,19 @@ footer{padding-block:32px 48px; border-top:1px solid var(--rule); font-family:va
     <div class="sec-head">
       <div class="eyebrow">About</div>
       <div class="prose">
-        <h2 id="about-h">From a data-mining elective to three first-author papers.</h2>
+        <h2 id="about-h">From a data-mining elective to agents that stay reliable under constraints.</h2>
         <p>I build reinforcement learning agents that stay fair when resources are scarce and adapt when the world doesn't hold still.</p>
-        <p>It started with a data-mining elective at <strong>DA-IICT</strong> — cricket-score forecasting, followed by a disease-prediction project I kept extending long after the course ended. A reinforcement learning course the next semester, taught by <strong>Prof. Abhishek Jindal</strong>, turned that curiosity into something sharper: systems that don't just predict, but make decisions and improve through experience. That interest grew into a research internship, my B.Tech. major project, and three first-author research efforts:</p>
+        <p>One idea runs through my work: how a decision problem is formulated matters as much as the algorithm that solves it. I study how state&ndash;action design and reward shape what an agent learns, how agents adapt under model mismatch, and how policy improvement stays reliable under physical constraints.</p>
+        <p>It started with a data-mining elective at <strong>DA-IICT</strong>, then a reinforcement learning course under <strong>Prof. Abhishek Jindal</strong> that shifted my focus from predicting outcomes to learning to decide through interaction. I approached him to explore RL beyond the classroom, and that became a research internship, my B.Tech. major project, and research on wireless optimization:</p>
         <ul>
-          <li><strong>Soft Actor-Critic for joint precoding and phase-shift optimization in RIS-aided MIMO</strong> — IEEE VTC2025-Fall (published).</li>
-          <li><strong>Max-min fairness in wireless resource allocation</strong> — optimization objectives that keep the worst-served user from being left behind (IEEE TMLCN, accepted).</li>
-          <li><strong>Critic-free GRPO for phase optimization under imperfect hardware</strong> — policies that adapt to practical hardware constraints (manuscript in preparation).</li>
+          <li><strong>Rate optimization in RIS-aided MIMO</strong> (IEEE VTC2025-Fall, published). I found that the state in prevalent deep-RL formulations was causally inert, making each step a one-shot, bandit-like decision. A state-dependent incremental MDP solved with Soft Actor-Critic improved achievable rate by 15.5% over the conventional formulation.</li>
+          <li><strong>Max-min fairness in stacked intelligent metasurfaces</strong> (IEEE TMLCN, published in Early Access). In-graph projected delta actions, a log-difference reward on a composite of the geometric-mean and minimum user rates, and a hybrid SACLite-DDPG actor raised the minimum user rate by 88.9% over alternating optimization.</li>
+          <li><strong>Self-calibrating 1-bit metasurfaces</strong> (manuscript in preparation). Calibration-GRPO is a bilevel framework in which a critic-free RL policy learns a device's hidden hardware imperfections from noisy scalar reward alone, reaching 3.4&times; the worst-user rate of the strongest model-based baseline; meta-learning across devices adds a 2.8&times; zero-shot gain.</li>
         </ul>
-        <p>My research interests have since expanded beyond wireless communication into other domains where reliable decision-making is challenging. In <strong>robotic manipulation</strong>, I've investigated gradient-explosion failure modes in critic-free reinforcement learning — studying how optimization instability affects an agent's ability to learn useful behaviours. I've also worked on a <strong>clinical decision-support agent</strong> designed to recognize uncertainty and know when to abstain rather than answer.</p>
-        <p>Across wireless systems, robotics, and healthcare, I'm interested in how policy optimization, reward design, and uncertainty shape what an agent can learn, how it adapts, and how reliably it makes decisions.</p>
-        <p>Outside research, I'm a full-stack developer at <strong>Oracle</strong>, working on Fusion Recruiting Cloud. Building production software keeps me grounded in a different but equally important question: what does it take to make a system work reliably beyond a controlled experiment?</p>
+        <p>Recognizing similar sim-to-real bottlenecks in robotics, I moved to <strong>robot manipulation</strong>. Studying GRPO on Meta-World, I traced its collapse to a normalization denominator driven to its stability floor, which makes gradient norms explode; a KL-to-reference penalty stabilizes training, and MM-GRPO, a memory-based variant, gave smoother gradients than PPO. I'm now working on safe RL for autonomous soft-tissue retraction in simulation: a run-time referee blends a task policy and a safety policy, reaching 67% safe success on an unseen tissue profile against 23% for a single-policy baseline, with no tissue tears during training.</p>
+        <p>I've also built an <strong>oncology clinical decision-support agent</strong> that combines retrieval, a knowledge graph and live clinical-trial lookup, and declines to answer when its retrieved evidence is insufficient.</p>
+        <p>Across wireless systems, robotics and healthcare, I'm interested in decision-making agents that optimize effectively, adapt under changing conditions, and stay reliable when assumptions break.</p>
+        <p>I'm also an Application Software Engineer II at <strong>Oracle</strong>, working on Fusion Recruiting Cloud, building LLM-driven recruiting agents and features from development to production.</p>
         <p>Always happy to talk about reinforcement learning, meta-learning, robotics, optimization, or the places where these ideas break in the wild. Feel free to get in touch.</p>
       </div>
     </div>
@@ -269,7 +271,7 @@ footer{padding-block:32px 48px; border-top:1px solid var(--rule); font-family:va
       <div class="eyebrow">Research</div>
       <div>
         <h2 id="research-h">What was missing, and what I built</h2>
-        <p class="roadmap-intro">Four projects, one throughline: first make the optimization work, then make it fair, then make it adapt when the channel won't sit still &mdash; and, in robot manipulation, make a critic-free policy survive long enough to learn anything at all. Each card opens to the full project page.</p>
+        <p class="roadmap-intro">Five projects, one throughline: make the optimization work, make it fair, make it adapt when the hardware does not match its model, and make learning stable and safe on physical systems. Each card opens to the full project page.</p>
         <div class="projects roadmap">
 
           <article class="proj">
@@ -292,11 +294,11 @@ footer{padding-block:32px 48px; border-top:1px solid var(--rule); font-family:va
             <div class="proj-dot" aria-hidden="true"></div>
             <div class="proj-top">
               <h3>Max-min fairness in stacked intelligent metasurfaces via deep RL</h3>
-              <span class="venue">IEEE TMLCN · accepted</span>
+              <span class="venue">IEEE TMLCN · published (Early Access)</span>
             </div>
             <div class="gc">
-              <div class="gap-box"><b>The gap</b>Existing max-min designs for SIM-assisted downlinks use alternating optimization (geometric programming plus gradient descent-ascent), which must be re-solved for every channel realization. Prior DRL work on SIM optimized <em>sum-rate</em>, which can starve the weakest users.</div>
-              <div class="con-box"><b>My contribution</b>A deep RL formulation for the non-smooth max-min objective, where only the worst-off user drives the reward. It jointly learns transmit power and wave-domain phase shifts across every stacked layer, and it is objective-agnostic, so it carries over to other fairness-constrained allocation problems.</div>
+              <div class="gap-box"><b>The gap</b>Alternating optimization stalls at stationary points, and prior DRL work for SIMs maximizes <em>sum-rate</em> at the expense of weaker users.</div>
+              <div class="con-box"><b>My contribution</b>A state-dependent MDP with in-graph projected delta (IGPD) actions, a reward based on the log-difference of a composite fairness metric (geometric mean plus minimum user rate), and a hybrid SACLite-DDPG actor for phases and power. The minimum user rate is 88.9% higher than alternating optimization. The action and reward designs may extend to other constrained problems with competing objectives.</div>
             </div>
             <div class="proj-foot">
               <div class="tags"><span class="tag">max-min fairness</span><span class="tag">SIM</span><span class="tag">MISO downlink</span><span class="tag">deep RL</span></div>
@@ -307,15 +309,15 @@ footer{padding-block:32px 48px; border-top:1px solid var(--rule); font-family:va
           <article class="proj">
             <div class="proj-dot" aria-hidden="true"></div>
             <div class="proj-top">
-              <h3>Meta-RL with GRPO for fast adaptation to changing channels</h3>
-              <span class="venue">in preparation · targeting IEEE TVT / TMLCN</span>
+              <h3>Meta-RL for self-calibrating 1-bit stacked intelligent metasurfaces</h3>
+              <span class="venue">manuscript in preparation</span>
             </div>
             <div class="gc">
-              <div class="gap-box"><b>The gap</b>A DRL policy trained for one set of channel conditions degrades when those conditions drift, and retraining from scratch is impractical in sequential, non-stationary environments like a real wireless link.</div>
-              <div class="con-box"><b>My contribution</b>A meta-RL framework built on Group Relative Policy Optimization. It is critic-free and uses group-normalized advantages, so a meta-learned policy adapts to a new channel regime in a few updates without waiting for a value function to catch up.</div>
+              <div class="gap-box"><b>The gap</b>Gradient solvers beat RL when the hardware matches its model, but under simulated phase, amplitude, geometric and stale-channel errors a model-based design retains as little as 6% of the achievable rate.</div>
+              <div class="con-box"><b>My contribution</b>Calibration-GRPO, a bilevel framework in which an RL policy learns the device's hidden imperfections from noisy scalar reward alone and hands a corrected model to an inner gradient solver, reaching 3.4&times; the worst-user rate of the strongest model-based baseline. Meta-Calibration-GRPO (Reptile over 120 simulated devices) gives a 2.8&times; zero-shot rate and needs 5&ndash;10&times; fewer measurements on unseen devices.</div>
             </div>
             <div class="proj-foot">
-              <div class="tags"><span class="tag">meta-RL</span><span class="tag">GRPO</span><span class="tag">non-stationary MDPs</span><span class="tag">stacked RIS</span></div>
+              <div class="tags"><span class="tag">meta-RL</span><span class="tag">GRPO</span><span class="tag">bilevel RL</span><span class="tag">1-bit SIM</span></div>
               <a class="proj-link" href="https://ayush010104.github.io/sim-meta-calibration-grpo/" target="_blank" rel="noopener">View full project ↗</a>
             </div>
           </article>
@@ -323,16 +325,32 @@ footer{padding-block:32px 48px; border-top:1px solid var(--rule); font-family:va
           <article class="proj">
             <div class="proj-dot" aria-hidden="true"></div>
             <div class="proj-top">
-              <h3>Finding and fixing GRPO's collapse in robot manipulation</h3>
+              <h3>Mechanistic diagnosis and stabilization of group-relative RL for robot manipulation</h3>
               <span class="venue">independent research · in progress</span>
             </div>
             <div class="gc">
               <div class="gap-box"><b>The gap</b>Critic-free RL methods like GRPO promise cheaper robot-policy fine-tuning &mdash; no value network to train or store. Every critic-free method I tested collapsed to a permanent 0% success rate within a few dozen iterations, and the standard fix the method's own recipe specifies was never actually wired into the training loss.</div>
-              <div class="con-box"><b>My contribution</b>Traced the collapse to a specific mechanism &mdash; a gradient-norm blowup under group-std normalization on near-degenerate rollout groups &mdash; and fixed it by correctly implementing a KL-to-reference penalty. Combined with finding the real bottleneck was the behavior-cloning data, not the RL algorithm, this took a critic-free policy from 10% to 70% deterministic success on Meta-World pick-and-place.</div>
+              <div class="con-box"><b>My contribution</b>Diagnosed the collapse: when a group's outcomes agree, the normalization denominator falls to its stability floor and the pre-clip gradient norm explodes instead of vanishing. Implementing the intended KL-to-reference penalty stabilizes vanilla GRPO, and MM-GRPO, a critic-free variant with a persistent k-nearest-neighbor memory, gave smoother gradients than PPO in the evaluated setting.</div>
             </div>
             <div class="proj-foot">
               <div class="tags"><span class="tag">GRPO</span><span class="tag">critic-free RL</span><span class="tag">robot manipulation</span><span class="tag">Meta-World</span></div>
               <a class="proj-link" href="https://ayush010104.github.io/grpo-robot-manipulation/" target="_blank" rel="noopener">View full project ↗</a>
+            </div>
+          </article>
+
+          <article class="proj">
+            <div class="proj-dot" aria-hidden="true"></div>
+            <div class="proj-top">
+              <h3>Safety-constrained, exposure-driven RL for autonomous soft-tissue retraction</h3>
+              <span class="venue">independent research · manuscript in preparation</span>
+            </div>
+            <div class="gc">
+              <div class="gap-box"><b>The gap</b>The simulated benchmark never forced a policy to use each tissue's strain limit: a gentle, tissue-blind pull solved every tissue.</div>
+              <div class="con-box"><b>My contribution</b>A corrected benchmark that scores retraction against each tissue's safely achievable exposure, and a two-policy framework in which a run-time referee blends a task policy and a safety policy as a gated product of Gaussians. It reached 67% safe success on an unseen tissue profile against 23% for a single-policy baseline, with no training tears and at most 2% test strain-limit violations.</div>
+            </div>
+            <div class="proj-foot">
+              <div class="tags"><span class="tag">safe RL</span><span class="tag">CMDP</span><span class="tag">surgical robotics</span><span class="tag">SurRoL</span></div>
+              <a class="proj-link" href="https://ayush010104.github.io/safe-tissue-retraction/" target="_blank" rel="noopener">View full project ↗</a>
             </div>
           </article>
 
@@ -350,23 +368,16 @@ footer{padding-block:32px 48px; border-top:1px solid var(--rule); font-family:va
           <li>
             <div>
               <div class="pub-title"><a href="https://ieeexplore.ieee.org/document/11310634" target="_blank" rel="noopener">Rate Optimization in Distributed RIS Aided MIMO System Using Soft Actor-Critic Method of DRL</a></div>
-              <div class="pub-meta"><span class="me">A. B. Patel</span>, A. Jindal · IEEE 102nd Vehicular Technology Conference (VTC2025-Fall), Chengdu, China, 2025</div>
+              <div class="pub-meta"><span class="me">A. B. Patel</span>, A. Jindal · IEEE 102nd Vehicular Technology Conference (VTC2025-Fall), Chengdu, China, Oct. 2025</div>
             </div>
             <span class="pill pub">Published</span>
           </li>
           <li>
             <div>
               <div class="pub-title"><a href="https://ieeexplore.ieee.org/document/11803112" target="_blank" rel="noopener">Deep Reinforcement Learning Enabled Max-Min Fairness in Stacked Intelligent Metasurfaces Assisted MISO Downlink</a></div>
-              <div class="pub-meta"><span class="me">A. B. Patel</span>, A. Jindal · IEEE Transactions on Machine Learning in Communications and Networking</div>
+              <div class="pub-meta"><span class="me">A. B. Patel</span>, A. Jindal · IEEE Transactions on Machine Learning in Communications and Networking, 2026</div>
             </div>
-            <span class="pill pub">Accepted</span>
-          </li>
-          <li>
-            <div>
-              <div class="pub-title">Meta-Reinforcement Learning with Group Relative Policy Optimization for Fast Adaptation in Dynamic Stacked-RIS Channels</div>
-              <div class="pub-meta"><span class="me">A. B. Patel</span>, A. Jindal · targeting IEEE Trans. Vehicular Technology / IEEE TMLCN</div>
-            </div>
-            <span class="pill prep">In preparation</span>
+            <span class="pill pub">Published (Early Access)</span>
           </li>
         </ol>
       </div>
@@ -383,12 +394,16 @@ footer{padding-block:32px 48px; border-top:1px solid var(--rule); font-family:va
             <span class="when">Jul 2025 — now</span>
             <div>
               <h3>Oracle</h3>
-              <div class="org">Fusion Recruiting Cloud (ORC) · Full-stack Java · Gandhinagar, India</div>
+              <div class="org">Oracle Fusion Cloud HCM, Recruiting Cloud · Gandhinagar, India</div>
               <ul class="roles">
-                <li><span class="role-title">SWE - 2</span><span class="role-when">Oct 2026 — Present</span></li>
-                <li><span class="role-title">SWE - 1</span><span class="role-when">Jul 2025 — Sep 2026</span></li>
+                <li><span class="role-title">Application Software Engineer II</span><span class="role-when">Jul 2025 — Present</span></li>
               </ul>
-              <p>I build Redwood web-client features for job requisitions, candidate management and recruiter workflows — prescreening, questionnaires, configurable flexfields — and resolve production issues end to end across the Java services, data layer and UI of a large enterprise codebase.</p>
+              <ul class="bullets">
+                <li>Build and integrate LLM-driven recruiting agents and configurable workflows for job requisitions, candidate screening and feedback, using Java, REST services and Oracle Fusion infrastructure.</li>
+                <li>Develop end-to-end features across web interfaces, backend services and database layers using Java, JavaScript, SQL, Oracle ADF and REST services.</li>
+                <li>Resolve critical customer-reported issues through root-cause analysis across application state, data retrieval, validation and persistence.</li>
+                <li>Manage feature delivery through code reviews and regression testing; ship production fixes and backports across quarterly cloud releases.</li>
+              </ul>
             </div>
           </li>
           <li>
@@ -403,14 +418,13 @@ footer{padding-block:32px 48px; border-top:1px solid var(--rule); font-family:va
             </div>
           </li>
           <li>
-            <span class="when">May — Jul 2024</span>
+            <span class="when">Jan — May 2025</span>
             <div>
-              <h3>Research Intern</h3>
-              <div class="org">DA-IICT · advised by Prof. Abhishek Jindal</div>
-              <p class="proj-label">Reinforcement Learning Project</p>
+              <h3>Research Intern, B.Tech. Major Project</h3>
+              <div class="org">DA-IICT · mentor Prof. Abhishek Jindal</div>
+              <p class="proj-label">Deep RL for Rate Optimization in Distributed RIS-Aided MIMO</p>
               <ul class="bullets">
-                <li>Solved an optimization problem using RL algorithms.</li>
-                <li>Optimization problem: spectral-energy efficient resource allocation in RIS-aided FD-MIMO systems.</li>
+                <li>IEEE VTC2025-Fall. First author, published.</li>
               </ul>
             </div>
           </li>
@@ -428,8 +442,8 @@ footer{padding-block:32px 48px; border-top:1px solid var(--rule); font-family:va
           <li>
             <span class="when">2021 — 2025</span>
             <div>
-              <h3>B.Tech. (Honours) in ICT, Minor in Computational Science</h3>
-              <div class="org">Dhirubhai Ambani Institute of Information and Communication Technology</div>
+              <h3>B.Tech. (Honours) in Information and Communication Technology, Minor in Computational Science</h3>
+              <div class="org">Dhirubhai Ambani Institute of Information and Communication Technology · CPI 8.48 / 10</div>
             </div>
           </li>
         </ul>
@@ -453,7 +467,7 @@ footer{padding-block:32px 48px; border-top:1px solid var(--rule); font-family:va
 
   <footer>
     <span>© 2026 Ayush Brijesh Patel</span>
-    <span>Reinforcement Learning · Meta-RL · Machine Learning · LLM Agents</span>
+    <span>Deep Reinforcement Learning · Sequential Decision-Making · Policy Optimization · Meta-Learning · Robot Learning &amp; Manipulation · AI for Healthcare</span>
   </footer>
 </main>
 
